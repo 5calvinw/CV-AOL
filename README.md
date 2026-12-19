@@ -34,6 +34,8 @@ uv run python scripts/download_data.py    # AITEX dataset -> data/raw/ (~180 MB 
 uv run streamlit run app.py
 ```
 
+Choose **Start inspection** on the landing page or open `/inspect` directly. The sample on the landing page is a tinted crop of AITEX image `0010_006_02` from `outputs/figures/02_gabor_TP.png`. Its marking is illustrative.
+
 * **AITEX fabric (pre-calibrated):** pick fabric 02 or 03, then upload an AITEX image or choose one from the held-out test split (the ground truth is shown in green).
 * **My fabric:** upload or take a photo of a *clean* piece of your fabric, press **Calibrate**, then inspect photos from the **Camera** or **Upload** tab.
 * Each suspected region can be marked **Confirm defect** or **Dismiss**, and the review can be downloaded as CSV.

@@ -1,0 +1,176 @@
+/* Shared page shell and typography. */
+.stApp:has(.fabrica) {
+  background: #f7f9fc;
+  color-scheme: light;
+}
+.stApp:has(.fabrica) [data-testid="stHeader"] { display: none; }
+.stApp:has(.fabrica) [data-testid="stMainBlockContainer"] { padding: 0; }
+
+.fabrica {
+  --ink: #142844;
+  --blue: #204fcc;
+  --muted: #465973;
+  --line: #ccd6e4;
+  --chalk: #ffdf75;
+  color: var(--ink);
+  font: 16px/1.5 "Source Sans", "Helvetica Neue", Arial, sans-serif;
+  width: min(88%, 1180px);
+  margin: auto;
+}
+.fabrica :is(h1,h2,h3,p,figure) {
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+}
+.fabrica :is(nav,.brand,a,figcaption,label) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fabrica .brand + a { margin-right: 16px; }
+.fabrica nav {
+  min-height: 88px;
+  gap: 36px;
+  border-bottom: 1px solid var(--line);
+}
+.fabrica .brand {
+  margin-right: auto;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+.fabrica .weave {
+  width: 1.1em;
+  height: 1.1em;
+  background: repeating-linear-gradient(90deg, var(--blue) 0 20%, transparent 20% 40%),
+              repeating-linear-gradient(var(--blue) 0 20%, transparent 20% 40%);
+  mask: conic-gradient(black 25%, transparent 0 50%, black 0 75%, transparent 0) 0 0 / 40% 40%;
+  transform: rotate(45deg) scale(.8);
+}
+.fabrica a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  width: fit-content;
+}
+.fabrica a:hover { color: var(--blue); }
+.fabrica .open { border: 1px solid var(--line); padding: 8px 18px; border-radius: 24px; }
+.fabrica .open:hover { border-color: currentColor; }
+.fabrica :focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+.fabrica .intro {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: clamp(42px, 4vw, 60px) 0;
+}
+.fabrica h1 {
+  font-size: clamp(48px, 6.4vw, 86px);
+  line-height: .99;
+  letter-spacing: -.044em;
+  font-weight: 650;
+  text-wrap: initial;
+}
+.fabrica em {
+  font: italic 1.04em/.96 Georgia, "Times New Roman", serif;
+  letter-spacing: -.04em;
+  color: var(--blue);
+}
+.fabrica p { color: var(--muted); line-height: 1.55; }
+.fabrica .pitch p {
+  font-size: clamp(18px, 1.5vw, 21px);
+  max-width: 435px;
+  margin: 26px 0 32px;
+}
+.fabrica .start {
+  background: var(--blue);
+  color: white;
+  font-size: 18px;
+  gap: 24px;
+  padding: 15px 26px;
+  border-radius: 40px;
+}
+.fabrica .start span { font: 25px/1 Arial, sans-serif; }
+.fabrica .start:hover { background: var(--ink); color: white; }
+
+/* Pinked edges, like a fabric sample cut with shears. */
+.fabrica .swatch {
+  position: relative;
+  mask:
+    conic-gradient(from 135deg at 50% 0, black 90deg, transparent 0) top / 14px 52% repeat-x,
+    conic-gradient(from -45deg at 50% 100%, black 90deg, transparent 0) bottom / 14px 52% repeat-x;
+}
+.fabrica figure { position: relative; }
+.fabrica .swatch img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.fabrica .mark {
+  position: absolute;
+  left: 38%;
+  top: 30%;
+  width: 16%;
+  height: 42%;
+  border: 2px solid var(--chalk);
+}
+.fabrica .mark span {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  background: var(--chalk);
+  padding: 4px 9px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 650;
+}
+.fabrica figure:has(input:not(:checked)) .mark { display: none; }
+.fabrica figcaption {
+  justify-content: space-between;
+  padding: 14px 2px 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.fabrica label { cursor: pointer; font-size: inherit; color: var(--ink); }
+.fabrica input {
+  appearance: none;
+  margin: 0;
+  padding: 3px;
+  width: 36px;
+  border-radius: 16px;
+  cursor: pointer;
+  background: var(--muted);
+}
+.fabrica input::before {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: white;
+}
+.fabrica input:checked { background: var(--blue); }
+.fabrica input:checked::before { transform: translateX(15px); }
+.fabrica #technology {
+  border-top: 1px solid var(--line);
+  padding: 42px 0 68px;
+  display: grid;
+  grid-template-columns: .95fr repeat(3, 1fr);
+  gap: 4%;
+}
+.fabrica h2 { font-size: 29px; letter-spacing: -.04em; line-height: 1.1; }
+.fabrica h3 { font-size: 19px; letter-spacing: -.02em; margin-bottom: 8px; }
+@media (max-width: 960px) {
+  .fabrica #technology { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .fabrica h2 { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .fabrica { max-width: 520px; }
+  .fabrica nav { min-height: 72px; gap: 12px; }
+  .fabrica .brand { font-size: 24px; gap: 6px; }
+
+  .fabrica .open { font-size: 14px; padding: 7px 12px; gap: 5px; }
+  .fabrica nav a:not(.open) { display: none; }
+  .fabrica .intro, .fabrica #technology { grid-template-columns: 1fr; gap: 32px; }
+  .fabrica .intro { padding: 40px 0; }
+  .fabrica h1 { font-size: clamp(42px, 12.6vw, 72px); }
+  .fabrica .pitch p { margin: 20px 0 24px; }
+  .fabrica .start { padding: 13px 22px; }
+}
