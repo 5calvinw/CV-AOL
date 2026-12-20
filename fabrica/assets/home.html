@@ -1,0 +1,44 @@
+<div class="fabrica">
+  <nav aria-label="Main">
+    <div class="brand">
+      <span class="weave" aria-hidden="true"></span>
+      Fabrica
+    </div>
+    <a href="#technology" target="_self">How it works</a>
+    <a class="open" href="./inspect" target="_self">Open inspector <span aria-hidden="true">↗</span></a>
+  </nav>
+  <section class="intro" aria-labelledby="headline">
+    <div class="pitch">
+      <h1 id="headline">Spot fabric<br>defects <em>before<br>you cut.</em></h1>
+      <p>Upload a photo or use your camera. Fabrica marks changes in the weave for you to review.</p>
+      <a class="start" href="./inspect" target="_self">Start inspection
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <figure>
+      <div class="swatch">
+        <img src="data:image/jpeg;base64,{{photo}}" alt="Close-up of woven fabric with an irregularity in the threads">
+        <div class="mark"><span>Possible defect</span></div>
+      </div>
+      <figcaption>
+        <span>AITEX fabric 02</span>
+        <label><input type="checkbox" checked role="switch">Show marking</label>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="technology" aria-labelledby="tech-title">
+    <h2 id="tech-title">How it works</h2>
+    <div>
+      <h3>Set a reference</h3>
+      <p>Take a photo of a clean piece of your fabric or choose a preset for one of two AITEX fabrics.</p>
+    </div>
+    <div>
+      <h3>Check the weave</h3>
+      <p>Fabrica uses OpenCV to compare texture with Gabor filters or find changes in edge density with Canny.</p>
+    </div>
+    <div>
+      <h3>Review each mark</h3>
+      <p>Check the close-ups, then confirm or dismiss each one. Download your review as a CSV file.</p>
+    </div>
+  </section>
+</div>
